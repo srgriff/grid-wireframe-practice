@@ -1,116 +1,85 @@
-@import url("./reset.css:")
+.container {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "left"
+    "right"
+    "footer";
+  gap: 10px;
+}
 
- * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+header {
+  grid-area: header;
+  background: #a03b6e;
+   color: white;
+   text-align: center;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
-            padding: 10px;
-        }
-
-        .container {
-            display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
-            grid-template-rows: auto auto auto auto;
-            gap: 8px;
-            max-width: 400px;
-            margin: 0 auto;
-            grid-template-areas:
-                "header header header"
-                "aside1 columns aside2"
-                "aside1 columns aside2"
-                "footer footer footer";
-        }
-
-        .header {
-            grid-area: header;
-            background-color: #af197d;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            font-weight: bold;
-            border-radius: 4px;
-        }
-
-        .aside1 {
-            grid-area: aside1;
-            background-color: #2d778c;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            font-weight: bold;
-            border-radius: 4px;
-            writing-mode: vertical-lr;
-            text-orientation: mixed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .columns {
-            grid-area: columns;
-            background-color: #87d787;
-            padding: 15px;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .column {
-            background-color: #b52074;
-            color: white;
-            padding: 15px;
-            text-align: center;
-            font-weight: bold;
-            border-radius: 4px;
-        }
-
-        .aside2 {
-            grid-area: aside2;
-            background-color: #4a90a4;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            font-weight: bold;
-            border-radius: 4px;
-            writing-mode: vertical-lr;
-            text-orientation: mixed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .footer {
-            grid-area: footer;
-            background-color: #fd7e14;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            font-weight: bold;
-            border-radius: 4px;
-        }
-
+.left {
+  grid-area: left;
+  background: #144c7c;
+   color: white;
+   text-align: center;
   
+}
 
-        
-        @media (max-width: 600px) {
-            .container {
-                grid-template-columns: 1fr;
-                grid-template-areas:
-                    "header"
-                    "aside1"
-                    "columns"
-                    "aside2"
-                    "footer";
-            }
+.right {
+  grid-area: right;
+  background: #2da6b0;
+  color: white;
+  text-align: center;
+}
 
-            .aside1, .aside2 {
-                writing-mode: horizontal-tb;
-                text-orientation: mixed;
-            }
-        }
+main {
+  grid-area: main;
+  background: #3ca178;
+   font: white;
+   text-align: center;
+}
+
+footer {
+  grid-area: footer;
+  background: #e87d30;
+   color: white;
+   text-align: center;
+}
+
+article {
+  padding: 10px;
+   color: white;
+   text-align: center;
+   
+}
+
+.columns {
+  display: flex;
+  flex-direction: column; /* Stack on mobile */
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.column {
+  background: #c03b6e;
+  padding: 10px;
+  text-align: center;
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: 1fr 2fr 1fr; /* Three columns: aside, main, aside */
+    grid-template-areas:
+      "header header header"    /* Header spans all 3 columns */
+      "left main right"         /* Left aside, main content, right aside */
+      "footer footer footer";   /* Footer spans all 3 columns */
+  }
+
+  .columns {
+    flex-direction: row; /* Horizontal columns on desktop */
+  }
+  
+  .column {
+    flex: 1; /* Equal width columns */
+  }
+}
